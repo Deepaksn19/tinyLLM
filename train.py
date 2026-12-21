@@ -1,16 +1,14 @@
-"""Train the reduced model FROM RANDOM WEIGHTS on the open dataset.
-Usage: python train.py
-"""
+
 import torch
 from datasets import load_dataset
 from transformers import (AutoConfig, AutoModelForCausalLM, AutoTokenizer,
                           Trainer, TrainingArguments, default_data_collator)
 import config as C
 
-# 1. Tokenizer (reused from the open model)
+# 1. Tokenizer
 tok = AutoTokenizer.from_pretrained(C.MODEL_NAME)
 
-# 2. Dataset -> tokens -> fixed-length blocks
+# 2. Dataset Preparation
 def prepare(split):
     d = load_dataset(C.DATASET, split=split)
     d = d.map(lambda b: {"ids": [t + [tok.eos_token_id] for t in
@@ -29,7 +27,7 @@ train_ds = prepare(f"train[:{C.TRAIN_STORIES}]")
 val_ds = prepare(f"validation[:{C.VAL_STORIES}]")
 print(f"Training on ~{len(train_ds) * C.CONTEXT_LEN / 1e6:.1f}M tokens")
 
-# 3. Model: same architecture family, fewer decoder layers, RANDOM weights
+# 3. Model
 cfg = AutoConfig.from_pretrained(C.MODEL_NAME)
 cfg.num_hidden_layers = C.NUM_LAYERS
 cfg.hidden_size = C.HIDDEN_SIZE
