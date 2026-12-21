@@ -1,4 +1,4 @@
-
+"""Training model from scratch with few decoder blocks"""
 import torch
 from datasets import load_dataset
 from transformers import (AutoConfig, AutoModelForCausalLM, AutoTokenizer,
