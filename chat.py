@@ -1,6 +1,4 @@
-"""Talk to the trained model in the terminal.
-Usage: python chat.py        (type 'exit' to quit)
-"""
+
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer
 import config as C
